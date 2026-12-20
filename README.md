@@ -2,14 +2,14 @@
 
 [![CI](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-December 2026: CI passed on commit `b9d13da`, and the maintainer's official Palomar full mechanical preflight (pipeline `c18d9ea`, profile palomar-standard-v1) passed on commit `b9d13da` on 20 December 2026: build, Comparator, and kernel replay by con-ron and NanoDa ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50626056067)). It is distinct from Palomar's own verification of a submitted commit. Later commits change documentation only. There is no Palomar registration.
+December 2026: CI passed on commit `b9d13da`, and the maintainer's official Palomar full mechanical preflight (pipeline `c18d9ea`, profile palomar-standard-v1) passed on commit `b9d13da` on 20 December 2026: build, Comparator, and kernel replay by con-ron and NanoDa ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50626056067)). The preflight passed again on commit `68d2299`, which differs from `b9d13da` only in documentation ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50630109462)). A later commit adds Examples 19 and 28 (new Lean files only, the compared interface unchanged); these preflights do not cover it. CI on the commit adding the Examples: see the CI badge. A local build and the freeze checks of all statements, Examples included, passed in December 2026 on the development sources. The preflight is distinct from Palomar's own verification of a submitted commit. There is no Palomar registration.
 
 Lean 4 and Mathlib formalization of *Condensation in critical Cauchy Bienaymé-Galton-Watson trees*
 by Igor Kortchemski and Loïc Richier ([arXiv:1804.10183v3](https://arxiv.org/abs/1804.10183v3)),
 published in *Ann. Appl. Probab.* 29 (2019), no. 3, 1837–1877,
 [doi:10.1214/18-AAP1447](https://doi.org/10.1214/18-AAP1447); results are numbered as in arXiv v3.
-**All 26 numbered theorems, propositions, lemmas and corollaries are proved, together with the
-results cited from Berger, Richier and Darling that the proofs need; some statements are proved in
+**All 26 numbered theorems, propositions, lemmas and corollaries are proved, together with Examples
+19 and 28 and the results cited from Berger, Richier and Darling that the proofs need; some statements are proved in
 corrected form (see below). The proofs use only the axioms `propext`, `Classical.choice` and
 `Quot.sound`, with no `sorry` outside the Challenge.**
 Links: [statements](CriticalCauchyCondensation/Public/Statements.lean) ·
@@ -41,8 +41,11 @@ Corollary 22(ii), the lifetime normalization in Theorem 30 and Proposition 31, a
 of Corollary 34 (face weights, free-perimeter law, intrinsic boundary metric); Theorem 5 is
 stated in two forms. See the report's
 [Corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper). Numbered remarks (7,
-10, 13, 18, 26, 33, 35, 36) and Examples 19 and 28 are not formalized. The
-[correspondence record](FORMALIZATION_REPORT.md) maps all 26 results to Lean and lists the cited
+10, 13, 18, 26, 33, 35, 36) are not formalized. Examples 19 and 28 are formalized
+([StatementsExamples.lean](CriticalCauchyCondensation/StatementsExamples.lean)): the orders of
+magnitude in the logarithmic case $\mu(n)\sim c/(n^2\ln^2 n)$, with corrected constants, and the
+uniform limit of $\ln(I_n)/\ln n$ for the last weak ladder time. They are not Comparator targets. The
+[correspondence record](FORMALIZATION_REPORT.md) maps all 28 results to Lean and lists the cited
 inputs, proof-route differences and verification.
 
 ## Where to start
@@ -54,9 +57,11 @@ inputs, proof-route differences and verification.
   [Public/Defs.lean](CriticalCauchyCondensation/Public/Defs.lean): the same statements and
   definitions, proved; [Public/Bridge.lean](CriticalCauchyCondensation/Public/Bridge.lean) transports
   them to the internal encoding.
-- [Statements.lean](CriticalCauchyCondensation/Statements.lean): the 56 internal statements (all
-  numbered results, cited inputs, measurability facts), over the definitions of
+- [Statements.lean](CriticalCauchyCondensation/Statements.lean): the 56 internal statements (the
+  numbered results other than the Examples, cited inputs, measurability facts), over the definitions of
   [Defs.lean](CriticalCauchyCondensation/Defs.lean).
+- [StatementsExamples.lean](CriticalCauchyCondensation/StatementsExamples.lean): the statements of
+  Examples 19 and 28 (`example19_orders`, `example28_log_ladder`).
 - [Proofs/](CriticalCauchyCondensation/Proofs): one module per result (`Theorem4.lean`, `Corollary34.lean`, …).
 - [random-trees-lean](https://github.com/igor-kortchemski/random-trees-lean) (v1.1.0, a Lake
   dependency): walks, ladder epochs, Skorokhod spaces, looptrees, random maps.
@@ -87,13 +92,13 @@ lake env lean ../axioms.lean
 ```
 
 To browse the code, open the cloned folder in VS Code with the Lean 4 extension. Status of the checks
-(December 2026): the build above runs without warnings, the axiom checks of the 65 stated
-declarations (56 internal, 9 public) pass, and the local Comparator run (Challenge against Solution
+(December 2026): the build above runs without warnings, the axiom checks of the 67 stated
+declarations (56 internal, 2 for the Examples, 9 public) pass, and the local Comparator run (Challenge against Solution
 under [comparator.json](comparator.json), with kernel replay by `leanchecker` and NanoDa) passed, all
 on the candidate's sources. The [CI workflow](.github/workflows/lean_action_ci.yml) builds with
-warnings as errors, elaborates the Challenge and checks those 65 axiom sets; it does not run
+warnings as errors, elaborates the Challenge and checks those 67 axiom sets; it does not run
 Comparator. The manual workflow [palomar.yml](.github/workflows/palomar.yml) runs the official
-preflight; it passed on `b9d13da` (see the status line above). The [report](FORMALIZATION_REPORT.md#verification-and-assumptions)
+preflight; it passed on `b9d13da` and `68d2299` (see the status line above). The [report](FORMALIZATION_REPORT.md#verification-and-assumptions)
 gives the details.
 
 ## How it was made
@@ -105,7 +110,13 @@ GPT-6.3 Astra and Gemini 4 Carbon High; documentation was reviewed by Claude Son
 statements were frozen (SHA-256 records) before proof work, and every main proof was re-audited by a
 model of another family than its writer. The 56 internal statements and the nine public statements
 were reviewed blind by GPT-6.3 Astra and Gemini 4 Carbon High (all approved) and provisionally
-approved on 20 December 2026, before proof work. Ratified by the maintainer on 20 December 2026. The Lean
+approved on 20 December 2026, before proof work. Ratified by the maintainer on 20 December 2026. The two
+statements of Examples 19 and 28 were reviewed (a statement audit by Claude Sonnet 5.5, a blind
+read-back, and a review by GPT-6.3 Astra, all approving) and approved by the maintainer on 20 December
+2026, before proof work, and frozen; after the proofs the statement file gained one non-public import
+line so that its holes could be filled, and the freeze record was re-recorded with identical
+declaration fingerprints, approved by GPT-6.3 Astra on the maintainer's delegation. Their proofs were
+written by Kimi K3.1 Pro (through Open Math OS) and re-audited by Claude Sonnet 5.5. The Lean
 kernel checks the proofs; no human line-by-line review of the proofs is claimed.
 
 ## License and citation

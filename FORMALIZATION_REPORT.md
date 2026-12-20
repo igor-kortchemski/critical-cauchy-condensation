@@ -14,15 +14,15 @@ correspondence record of the formalization, not a log of Lean edits.
   their printed numbers in that version (numbered 1–36).
 - **Publication status:** published, Ann. Appl. Probab. 29 (2019), no. 3, 1837–1877,
   doi:10.1214/18-AAP1447.
-- **Declared formalization scope:** every numbered theorem, proposition, lemma and corollary of
-  arXiv v3 (26 results): Theorems 1–6, 21, 23, 27, 30; Propositions 8, 12, 15, 16, 20, 24, 31;
-  Lemmas 9, 11, 17, 29; Corollaries 14, 22, 25, 32, 34. Also in scope, because the paper cites them
+- **Declared formalization scope:** all 28 numbered results of arXiv v3 that are not remarks: the 26
+  numbered theorems, propositions, lemmas and corollaries: Theorems 1–6, 21, 23, 27, 30; Propositions 8, 12, 15, 16, 20, 24, 31;
+  Lemmas 9, 11, 17, 29; Corollaries 14, 22, 25, 32, 34; and Examples 19 and 28. Also in scope, because the paper cites them
   and the repository proves them: Lemma 4.3, Theorem 2.4(i), Lemma 7.3 and equation (7.23) of
   Q. Berger (arXiv:1706.07924); Proposition 6.2, the partition function and the identification of
   the boundary of L. Richier (*Limits of the boundary of random planar maps*, arXiv:1704.01950);
   Theorem 4.1 of D. A. Darling (1952); a functional limit theorem for Cauchy random walks and the
-  Poisson limit of their large jumps. The numbered remarks (7, 10, 13, 18, 26, 33, 35, 36) and
-  Examples 19 and 28 are not formalized.
+  Poisson limit of their large jumps. The numbered remarks (7, 10, 13, 18, 26, 33, 35, 36) are not
+  formalized.
 - **Compared results (Palomar):** Theorems 1–6 and Corollary 34, as nine declarations (Theorems 1
   and 5 are each split in two), restated in `Challenge.lean` over Mathlib-only definitions.
 - **Lean repository:** `igor-kortchemski/critical-cauchy-condensation` (to be created), library
@@ -32,8 +32,8 @@ correspondence record of the formalization, not a log of Lean edits.
   `56a005855ea17e0b0958f73ec801ae140b0a1679`); random-trees-lean `v1.1.0` (Lake package `bgw`,
   namespace `BGW`), see "Dependencies".
 
-Every in-scope result is covered by a proved Lean declaration (tables below): all 65 stated
-declarations (56 in `Statements.lean`, 9 public) are proved. Five statements are proved in
+Every in-scope result is covered by a proved Lean declaration (tables below): all 67 stated
+declarations (56 in `Statements.lean`, 2 in `StatementsExamples.lean`, 9 public) are proved. Five statements are proved in
 corrected form (Theorem 1, Corollary 22(ii), Theorem 30, Proposition 31, Corollary 34); see
 "Corrections to the paper".
 
@@ -43,7 +43,10 @@ corrected form (Theorem 1, Corollary 22(ii), Theorem 30, Proposition 31, Corolla
   26 numbered results (some results have several parts, stated as separate declarations), 13 for the
   cited inputs and 8 measurability and probability facts. Definitions are in
   `CriticalCauchyCondensation/Defs.lean`, over the random-trees library.
-- `CriticalCauchyCondensation/Proofs/<Result>.lean` (and subfolders): the proof of each result.
+- `CriticalCauchyCondensation/StatementsExamples.lean`: the two statements of Examples 19 and 28
+  (`example19_orders`, `example28_log_ladder`), with the hypothesis structure `LogSquaredLocal`.
+- `CriticalCauchyCondensation/Proofs/<Result>.lean` (and subfolders): the proof of each result. The
+  Examples are proved in `Proofs/Examples.lean` and `Proofs/Examples/{Analysis,Ladder}.lean`.
 - `CriticalCauchyCondensation/Public/Defs.lean`: the definitions of the compared statements, Mathlib
   only. `Public/Statements.lean`: the nine public statements, proved from the internal ones through
   the transport theorems of `Public/Bridge.lean` (equality of the offspring hypotheses, tree laws,
@@ -55,7 +58,7 @@ corrected form (Theorem 1, Corollary 22(ii), Theorem 30, Proposition 31, Corolla
 
 Declarations are in the namespace `CriticalCauchyCondensation` and stated in
 `CriticalCauchyCondensation/Statements.lean`; the proof modules are in
-`CriticalCauchyCondensation/Proofs/`. For the compared results the public statement
+`CriticalCauchyCondensation/Proofs/` (the Examples in `StatementsExamples.lean`). For the compared results the public statement
 (namespace `CriticalCauchyCondensation.Public`, file `Public/Statements.lean`) is listed too.
 "Library" is random-trees-lean `v1.1.0`. Hypotheses: `Hμ` is criticality and
 $\mu[n,\infty)\sim L(n)/n$ with $L$ positive, measurable, slowly varying; `HμLoc` is criticality
@@ -91,6 +94,8 @@ and $\mu(n)\sim L(n)/n^2$; `HX`, `HXLoc` are their analogues for an increment la
 | Proposition 31 | `proposition31_tree_path_lifetime` | `Proposition31` | the same for trees with at least $n$ vertices, size$/n$, stopped descent (corrected normalization) |
 | Corollary 32 | `corollary32_index_cdf`, `corollary32_index_sublinear` | `Corollary32`, `Corollary32/*` | analogues of Corollary 25 for at least $n$ vertices |
 | Corollary 34 | `corollary34_boundary`; public same name | `Corollary34`, `RichierBoundaryLaw` | boundary of Boltzmann maps with perimeter $\ge2k$ $\to$ circle of circumference $J$ (corrected conventions) |
+| Example 19 | `example19_orders`; hypothesis `LogSquaredLocal μ c` | `Examples`, `Examples/Analysis` | `μ` critical, $c>0$, $\mu(n)\sim c/(n^2\ln^2 n)$: for any norming, $a_n\sim cn/\ln^2 n$, $b_n\sim-cn/\ln n$, $P(\lvert X\rvert\ge\lvert b_n\rvert)\sim1/(n\ln n)$, $P(\zeta\ge n)\sim1/(cn)$, $P(T_1>n)\sim c/\ln n$; corrected constants, from Lemma 17 and Corollary 14 |
+| Example 28 | `example28_log_ladder` | `Examples`, `Examples/Ladder` | same hypothesis: $\ln(I_n)/\ln n\Rightarrow$ the uniform law on $[0,1]$, $I_n$ the last weak ladder time of the free walk through time $n$ (the time of the big jump of $Z^{(n)}$); from Proposition 15 |
 | Berger, Lemma 4.3 | `berger_lemma43_integrated_tail` | `BergerLemma43` | cited input: asymptotic equivalence of integrated tails at $a_n$, $n\ell^*(a_n)$, $\lvert b_n\rvert$ |
 | Berger, Theorem 2.4(i) | `berger_theorem24_upper`, `berger_theorem24_local` | `BergerTheorem24`, `BergerTheorem24/Concentration` | cited input: uniform upper bound and local asymptotics for $P(S_n=\lfloor b_n\rfloor+x)$ |
 | Berger, Lemma 7.3 | `berger_lemma73_center`, `berger_lemma73_positive` | `BergerLemma73`, `BergerLemma73/Summation` | cited input: $b_n\sim-n\ell^*(a_n)$, $b_n\to-\infty$; asymptotics of $P(S_n>0)$ and its logarithmic sums |
@@ -102,8 +107,11 @@ and $\mu(n)\sim L(n)/n^2$; `HX`, `HXLoc` are their analogues for an increment la
 | Richier, boundary identification | `richier_qStar_boundary_law` | `RichierBoundaryLaw` | cited input: the boundary of the conditioned map has the law of a contracted looptree of a BGW tree with at least $2k+1$ vertices |
 | Measurability and probability facts | `measurable_stoppedWord`, `measurable_treeWord`, `measurable_W`, `measurable_deleteMax`, `measurable_Z`, `isProbabilityMeasure_walkLaw`, `isProbabilityMeasure_treeLaw`, `isProbabilityMeasure_νn` | `Measurability` | supporting facts: the pushforward laws in the statements are not trivially zero |
 
-The 56 internal declarations are: 8 for Theorems 1–6, 27 for the other numbered results (so 35
-for the 26 numbered results), 13 for the cited inputs and 8 measurability and probability facts.
+The 56 internal declarations in `Statements.lean` are: 8 for Theorems 1–6, 27 for the other numbered
+results (so 35 for the 26 numbered theorems, propositions, lemmas and corollaries), 13 for the cited
+inputs and 8 measurability and probability facts. The two statements of Examples 19 and 28 are in
+`StatementsExamples.lean`. The proof module restates the hypothesis `LogSquaredLocal` as
+`Examples.LogSquaredHyp`, with the same fields, to avoid an import cycle.
 The mathematics column is a summary; the statements and their docstrings are authoritative.
 
 ## Definitions and encoding
@@ -206,6 +214,20 @@ proved in Lean.
      component and all child components of the hub; the height is then negligible at the
      condensation scale, which transfers the Gromov–Hausdorff limit.
 
+5. **Example 19: constants and reading.** The paper prints $P(\zeta\ge n)\sim1/(c^2n)$ and
+   $P(T_1>n)\sim c^2/\ln n$; the correct constants are $1/(cn)$ and $c/\ln n$.
+   *Argument.* Here $L(x)=c/\ln(x)^2$ and $\lvert b_n\rvert\sim cn/\ln n$, so Lemma 17 (i) gives
+   $P(\zeta\ge n)\sim nL(\lvert b_n\rvert)/b_n^2\sim1/(cn)$, and Lemma 17 (ii) gives
+   $P(T_1>n)\sim\ell^*(\lvert b_n\rvert)\sim c/\ln n$, since $\ell^*(x)\sim c/\ln x$. Both are proved
+   in Lean. (The relation of Corollary 14 (iii) holds for both pairs and does not decide.) Also, the printed $P(\lvert X\rvert\ge b_n)$ is read as
+   $P(\lvert X\rvert\ge\lvert b_n\rvert)$, since $b_n<0$ (an imprecision).
+   The statement is `example19_orders`.
+
+### Remark on the text
+
+The introduction, after Theorem 2, says one can take $\Lambda(n)=\ln(n)/c^2$; with the corrected
+constants of Example 19 it should be $\ln(n)/c$. This is not a formalized statement.
+
 ### Proof-level slips
 
 None of these affects a statement.
@@ -279,14 +301,20 @@ All checks below were made in December 2026 on the candidate's sources (a develo
 
 - **Build:** passed: local build of `CriticalCauchyCondensation` and `Solution` without warnings.
   The Challenge is elaborated in the Comparator run and by the CI workflow.
-- **Axioms:** passed: all 65 stated declarations (56 in `Statements.lean`, 9 public) depend exactly on
+- **Axioms:** passed: all 67 stated declarations (56 in `Statements.lean`, 2 in `StatementsExamples.lean`, 9 public) depend exactly on
   `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx` and no other axiom.
 - **Proof holes:** no `sorry` outside `Challenge.lean`. The Challenge contains nine `sorry`s, all of
   them the nine statements; it has no other hole (checked by reading it and by search).
 - **Statement preservation:** the statements were frozen (SHA-256 records) before proof work. The
   56 internal statements, including the corrected ones, were reviewed blind by GPT-6.3 Astra and
   Gemini 4 Carbon High (all approved) and provisionally approved on 20 December 2026, before proof
-  work; the nine public statements likewise. Ratified by the maintainer on 20 December 2026.
+  work; the nine public statements likewise. Ratified by the maintainer on 20 December 2026. The two
+  statements of Examples 19 and 28 were reviewed (statement audit by Claude Sonnet 5.5, a blind
+  read-back, and a review by GPT-6.3 Astra, all approving) and approved by the maintainer on 20
+  December 2026, before proof work, and frozen. After the proofs the statement file gained one
+  non-public import line so that its holes could be filled; the freeze record was re-recorded with
+  that line, with identical declaration fingerprints, approved by GPT-6.3 Astra on the maintainer's
+  delegation, 20 December 2026.
 - **Proof re-audit:** every main proof was re-audited by a model of another family than its writer.
   A human line-by-line review of the proofs is not claimed.
 - **Comparator:** passed: a local run on the candidate's sources, with the statement comparison under
@@ -294,10 +322,11 @@ All checks below were made in December 2026 on the candidate's sources (a develo
   replay by `leanchecker` and NanoDa. This is a local run of the same tools, not the official
   Palomar report.
 - **CI:** the workflow `lean_action_ci.yml` (build with warnings as errors, Challenge
-  elaboration, axiom check of the 65 declarations) passed on commit `b9d13da` on 20 December 2026
+  elaboration, axiom check of the 65 declarations then stated) passed on commit `b9d13da` on 20 December 2026
   ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50621029012)).
+  The check now covers 67 declarations; CI on the commit adding the Examples: see the CI badge.
   It does not run Comparator.
-- **Official Palomar full preflight:** the maintainer's official Palomar full mechanical preflight (pipeline `c18d9ea`, profile palomar-standard-v1) passed on commit `b9d13da` on 20 December 2026: build, Comparator, and kernel replay by con-ron and NanoDa ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50626056067)). It is distinct from Palomar's own verification of a submitted commit. Later commits change documentation only. There is
+- **Official Palomar full preflight:** the maintainer's official Palomar full mechanical preflight (pipeline `c18d9ea`, profile palomar-standard-v1) passed on commit `b9d13da` on 20 December 2026: build, Comparator, and kernel replay by con-ron and NanoDa ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50626056067)), and again on commit `68d2299`, which differs from `b9d13da` only in documentation ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50630109462)). It is distinct from Palomar's own verification of a submitted commit. A later commit adds Examples 19 and 28 (new Lean files only, the compared interface unchanged); it is not covered by these preflights. CI on the commit adding the Examples: see the CI badge. A local build and the freeze checks of all statements, Examples included, passed in December 2026 on the development sources. There is
   no Palomar registration.
 
 Building and kernel checking show that the Lean statements are proved from the listed axioms; they
@@ -337,7 +366,9 @@ produced with AI assistance. Claude Code with Claude Opus 5.5 coordinated. Proof
 Kimi K3.1 Pro (through Open Math OS) and GPT-6.2 Sol (Codex). Statement reviews and re-audits were
 done by GPT-6.3 Astra and Gemini 4 Carbon High, and documentation reviews by Claude Sonnet 5.5.
 Statements were frozen before proof work, and every main proof was re-audited by a model of another
-family than its writer. The proofs reuse random-trees-lean by Igor Kortchemski. A human
+family than its writer. The proofs of Examples 19 and 28 were written by Kimi K3.1 Pro (through Open
+Math OS) and re-audited by Claude Sonnet 5.5; their statements were reviewed by Claude Sonnet 5.5 (statement
+audit and blind read-back) and GPT-6.3 Astra before proof work. The proofs reuse random-trees-lean by Igor Kortchemski. A human
 line-by-line review of the proofs is not claimed.
 
 A different Lean proof can verify a result without verifying the written argument it bypasses. The
@@ -348,4 +379,4 @@ differences worth knowing".
 
 No coverage obligation remains: every in-scope result has a proved declaration. Remaining items:
 
-1. **Remarks** 7, 10, 13, 18, 26, 33, 35, 36 and Examples 19 and 28 are outside the scope.
+1. **Remarks** 7, 10, 13, 18, 26, 33, 35, 36 are outside the scope.

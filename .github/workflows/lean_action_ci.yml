@@ -34,7 +34,7 @@ jobs:
         run: lake build --wfail CriticalCauchyCondensation Solution
       - name: Elaborate the Challenge (its sorries are deliberate holes)
         run: lake build Challenge
-      - name: Check the axioms of the 65 stated declarations
+      - name: Check the axioms of the 67 stated declarations
         # Two probes: the internal statements and the public statements cannot be loaded in one
         # environment (both modules declare a local MeasurableSpace instance with the same automatic name).
         run: |
@@ -56,6 +56,8 @@ jobs:
             CriticalCauchyCondensation.proposition16_ladder_count
             CriticalCauchyCondensation.lemma17_entrance_asymptotics
             CriticalCauchyCondensation.lemma17_ladder_asymptotics
+            CriticalCauchyCondensation.example19_orders
+            CriticalCauchyCondensation.example28_log_ladder
             CriticalCauchyCondensation.proposition20_deleted_bridge
             CriticalCauchyCondensation.theorem21_excursion_tv
             CriticalCauchyCondensation.corollary22_forced_jump
@@ -102,7 +104,7 @@ jobs:
           { echo 'import CriticalCauchyCondensation'; for n in $internal; do echo "#print axioms $n"; done; } > "$RUNNER_TEMP/AxiomsInternal.lean"
           { echo 'import Solution'; for n in $public; do echo "#print axioms $n"; done; } > "$RUNNER_TEMP/AxiomsPublic.lean"
           { lake env lean "$RUNNER_TEMP/AxiomsInternal.lean"; lake env lean "$RUNNER_TEMP/AxiomsPublic.lean"; } 2>&1 | tee "$RUNNER_TEMP/axioms.log"
-          python3 -I - "$RUNNER_TEMP/axioms.log" 65 <<'EOF'
+          python3 -I - "$RUNNER_TEMP/axioms.log" 67 <<'EOF'
           import re
           import sys
 

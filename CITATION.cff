@@ -21,7 +21,8 @@ keywords:
 abstract: >-
   Lean 4 formalization of "Condensation in critical Cauchy Bienaymé-Galton-Watson
   trees" by Igor Kortchemski and Loïc Richier (arXiv:1804.10183v3). All 26 numbered
-  theorems, propositions, lemmas and corollaries are proved, with the cited inputs
+  theorems, propositions, lemmas and corollaries are proved, together with Examples 19 and 28 (with
+  corrected constants for Example 19), with the cited inputs
   from Berger, Richier and Darling; Theorem 1, Corollary 22(ii), Theorem 30,
   Proposition 31 and Corollary 34 are proved in corrected form. The proofs use
   only the axioms propext, Classical.choice and Quot.sound. Produced with AI

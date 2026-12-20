@@ -2,3 +2,4 @@ module
 
 public import CriticalCauchyCondensation.Defs
 public import CriticalCauchyCondensation.Statements
+public import CriticalCauchyCondensation.StatementsExamples
