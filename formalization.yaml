@@ -158,7 +158,7 @@ fidelity:
     without effect on a statement. FORMALIZATION_REPORT.md records every difference and the
     proof routes that differ from the paper's.
 review:
-  status: agent-audited; statements reviewed blind by two models and provisionally approved, ratification by the maintainer pending; proofs kernel-checked, not human-reviewed
+  status: agent-audited; statements reviewed blind by two models and provisionally approved, then ratified by the maintainer on 20 December 2026; proofs kernel-checked, not human-reviewed
   reviewers:
     - GPT-6.3 Astra statement review and proof re-audit agents
     - Gemini 4 Carbon High statement review and proof re-audit agents
@@ -167,7 +167,7 @@ review:
     The 56 internal statements, including the corrected ones, were reviewed blind by GPT-6.3
     Astra and Gemini 4 Carbon High (all approved) and provisionally approved on 20 December
     2026, before proof work; the nine public statements likewise. Ratified by the maintainer
-    on <DATE>. Every main proof was re-audited by a model of another family than its writer.
+    on 20 December 2026. Every main proof was re-audited by a model of another family than its writer.
     A local run of the Comparator tools on the candidate's sources (statement comparison, axiom
     check, leanchecker and NanoDa replay) passed in December 2026; the axioms of the 65 stated
     declarations (56 internal, 9 public) are propext, Classical.choice and Quot.sound; the

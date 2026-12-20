@@ -286,7 +286,7 @@ All checks below were made in December 2026 on the candidate's sources (a develo
 - **Statement preservation:** the statements were frozen (SHA-256 records) before proof work. The
   56 internal statements, including the corrected ones, were reviewed blind by GPT-6.3 Astra and
   Gemini 4 Carbon High (all approved) and provisionally approved on 20 December 2026, before proof
-  work; the nine public statements likewise. Ratified by the maintainer on <DATE>.
+  work; the nine public statements likewise. Ratified by the maintainer on 20 December 2026.
 - **Proof re-audit:** every main proof was re-audited by a model of another family than its writer.
   A human line-by-line review of the proofs is not claimed.
 - **Comparator:** passed: a local run on the candidate's sources, with the statement comparison under
