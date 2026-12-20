@@ -171,10 +171,12 @@ review:
     A local run of the Comparator tools on the candidate's sources (statement comparison, axiom
     check, leanchecker and NanoDa replay) passed in December 2026; the axioms of the 65 stated
     declarations (56 internal, 9 public) are propext, Classical.choice and Quot.sound; the
-    local build of CriticalCauchyCondensation and Solution has no warnings. The CI workflow
-    exists (build, Challenge elaboration, axiom check) and its status is shown by the README
-    badge. The official Palomar full preflight has not been run yet; this entry will be
-    updated when it is. There is no Palomar registration.
+    local build of CriticalCauchyCondensation and Solution has no warnings. CI (build,
+    Challenge elaboration, axiom check) passed on commit b9d13da on 20 December 2026. The
+    maintainer's official Palomar full mechanical preflight (pipeline c18d9ea, profile
+    palomar-standard-v1) passed on commit b9d13da on 20 December 2026, with Comparator and
+    kernel replay by con-ron and NanoDa; it is distinct from Palomar's own verification of a
+    submitted commit. Later commits change documentation only. There is no Palomar registration.
 alignment:
   namespace: CriticalCauchyCondensation
   statements:

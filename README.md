@@ -2,9 +2,7 @@
 
 [![CI](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-December 2026: a local Comparator run (statement comparison, axiom check, `leanchecker` and NanoDa
-replay) passed on the candidate's sources (development commit). The official Palomar full preflight
-has not been run yet; this line will be updated. The CI badge shows the build of `main`.
+December 2026: CI passed on commit `b9d13da`, and the maintainer's official Palomar full mechanical preflight (pipeline `c18d9ea`, profile palomar-standard-v1) passed on commit `b9d13da` on 20 December 2026: build, Comparator, and kernel replay by con-ron and NanoDa ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50626056067)). It is distinct from Palomar's own verification of a submitted commit. Later commits change documentation only. There is no Palomar registration.
 
 Lean 4 and Mathlib formalization of *Condensation in critical Cauchy Bienaymé-Galton-Watson trees*
 by Igor Kortchemski and Loïc Richier ([arXiv:1804.10183v3](https://arxiv.org/abs/1804.10183v3)),
@@ -95,7 +93,7 @@ under [comparator.json](comparator.json), with kernel replay by `leanchecker` an
 on the candidate's sources. The [CI workflow](.github/workflows/lean_action_ci.yml) builds with
 warnings as errors, elaborates the Challenge and checks those 65 axiom sets; it does not run
 Comparator. The manual workflow [palomar.yml](.github/workflows/palomar.yml) runs the official
-preflight; it has not been run. The [report](FORMALIZATION_REPORT.md#verification-and-assumptions)
+preflight; it passed on `b9d13da` (see the status line above). The [report](FORMALIZATION_REPORT.md#verification-and-assumptions)
 gives the details.
 
 ## How it was made

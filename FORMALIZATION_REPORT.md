@@ -293,10 +293,11 @@ All checks below were made in December 2026 on the candidate's sources (a develo
   `comparator.json` (nine theorems, permitted axioms, NanoDa enabled), the axiom check, and kernel
   replay by `leanchecker` and NanoDa. This is a local run of the same tools, not the official
   Palomar report.
-- **CI:** the workflow `lean_action_ci.yml` exists (build with warnings as errors, Challenge
-  elaboration, axiom check of the 65 declarations); its status is shown by the README badge for
-  `main`. It does not run Comparator.
-- **Official Palomar full preflight:** not run yet; this entry will be updated when it is. There is
+- **CI:** the workflow `lean_action_ci.yml` (build with warnings as errors, Challenge
+  elaboration, axiom check of the 65 declarations) passed on commit `b9d13da` on 20 December 2026
+  ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50621029012)).
+  It does not run Comparator.
+- **Official Palomar full preflight:** the maintainer's official Palomar full mechanical preflight (pipeline `c18d9ea`, profile palomar-standard-v1) passed on commit `b9d13da` on 20 December 2026: build, Comparator, and kernel replay by con-ron and NanoDa ([run](https://github.com/igor-kortchemski/critical-cauchy-condensation/actions/runs/50626056067)). It is distinct from Palomar's own verification of a submitted commit. Later commits change documentation only. There is
   no Palomar registration.
 
 Building and kernel checking show that the Lean statements are proved from the listed axioms; they
@@ -347,8 +348,4 @@ differences worth knowing".
 
 No coverage obligation remains: every in-scope result has a proved declaration. Remaining items:
 
-1. **Official verification:** the official Palomar full preflight has not been run (the local
-   Comparator run passed).
-2. **Ratification:** the date of the maintainer's ratification of the statements is to be entered
-   under "Verification and assumptions".
-3. **Remarks** 7, 10, 13, 18, 26, 33, 35, 36 and Examples 19 and 28 are outside the scope.
+1. **Remarks** 7, 10, 13, 18, 26, 33, 35, 36 and Examples 19 and 28 are outside the scope.
