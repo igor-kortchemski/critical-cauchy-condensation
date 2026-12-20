@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CriticalCauchyCondensation.Public.theorem1_max_degree",
+    "CriticalCauchyCondensation.Public.theorem1_looptree",
+    "CriticalCauchyCondensation.Public.theorem2_height",
+    "CriticalCauchyCondensation.Public.theorem3_degrees",
+    "CriticalCauchyCondensation.Public.theorem4_looptree",
+    "CriticalCauchyCondensation.Public.theorem5_height",
+    "CriticalCauchyCondensation.Public.theorem5_height_with_local_scale",
+    "CriticalCauchyCondensation.Public.theorem6_degrees",
+    "CriticalCauchyCondensation.Public.corollary34_boundary"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,120 @@
+name: Lean build and axiom check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+          tool-cache: false
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          build: 'true'
+          use-mathlib-cache: 'true'
+          test: 'false'
+          lint: 'false'
+      - name: Build the library and the Solution with warnings as errors
+        run: lake build --wfail CriticalCauchyCondensation Solution
+      - name: Elaborate the Challenge (its sorries are deliberate holes)
+        run: lake build Challenge
+      - name: Check the axioms of the 65 stated declarations
+        # Two probes: the internal statements and the public statements cannot be loaded in one
+        # environment (both modules declare a local MeasurableSpace instance with the same automatic name).
+        run: |
+          set -euo pipefail
+          internal="CriticalCauchyCondensation.theorem1_max_degree CriticalCauchyCondensation.theorem1_looptree
+            CriticalCauchyCondensation.theorem2_height CriticalCauchyCondensation.theorem3_degrees
+            CriticalCauchyCondensation.theorem4_looptree CriticalCauchyCondensation.theorem5_height
+            CriticalCauchyCondensation.theorem5_height_with_local_scale
+            CriticalCauchyCondensation.theorem6_degrees
+            CriticalCauchyCondensation.proposition8_stopped_walk
+            CriticalCauchyCondensation.lemma9_height_tail
+            CriticalCauchyCondensation.lemma11_last_ladder
+            CriticalCauchyCondensation.proposition12_ladder_asymptotics
+            CriticalCauchyCondensation.corollary14_ladder_uniform
+            CriticalCauchyCondensation.corollary14_entrance_ratio
+            CriticalCauchyCondensation.corollary14_big_jump_factor
+            CriticalCauchyCondensation.proposition15_ladder_cdf
+            CriticalCauchyCondensation.proposition15_ladder_sublinear
+            CriticalCauchyCondensation.proposition16_ladder_count
+            CriticalCauchyCondensation.lemma17_entrance_asymptotics
+            CriticalCauchyCondensation.lemma17_ladder_asymptotics
+            CriticalCauchyCondensation.proposition20_deleted_bridge
+            CriticalCauchyCondensation.theorem21_excursion_tv
+            CriticalCauchyCondensation.corollary22_forced_jump
+            CriticalCauchyCondensation.corollary22_reversed_prefix
+            CriticalCauchyCondensation.theorem23_excursion_path
+            CriticalCauchyCondensation.proposition24_tree_path
+            CriticalCauchyCondensation.corollary25_index_cdf
+            CriticalCauchyCondensation.corollary25_index_sublinear
+            CriticalCauchyCondensation.theorem27_meander_tv
+            CriticalCauchyCondensation.lemma29_good_event
+            CriticalCauchyCondensation.theorem30_meander_path_lifetime
+            CriticalCauchyCondensation.proposition31_tree_path_lifetime
+            CriticalCauchyCondensation.corollary32_index_cdf
+            CriticalCauchyCondensation.corollary32_index_sublinear
+            CriticalCauchyCondensation.corollary34_boundary
+            CriticalCauchyCondensation.berger_lemma43_integrated_tail
+            CriticalCauchyCondensation.berger_theorem24_upper
+            CriticalCauchyCondensation.berger_theorem24_local
+            CriticalCauchyCondensation.berger_lemma73_center
+            CriticalCauchyCondensation.berger_lemma73_positive
+            CriticalCauchyCondensation.berger_eq723_power_series
+            CriticalCauchyCondensation.darling_theorem41_cauchy_ladder
+            CriticalCauchyCondensation.cauchy_functional_limit
+            CriticalCauchyCondensation.cauchy_jumps_poisson
+            CriticalCauchyCondensation.ranked_atoms_poisson
+            CriticalCauchyCondensation.richier_qStar_disk_partition
+            CriticalCauchyCondensation.richier_proposition62_qStar
+            CriticalCauchyCondensation.richier_qStar_boundary_law
+            CriticalCauchyCondensation.measurable_stoppedWord
+            CriticalCauchyCondensation.measurable_treeWord CriticalCauchyCondensation.measurable_W
+            CriticalCauchyCondensation.measurable_deleteMax CriticalCauchyCondensation.measurable_Z
+            CriticalCauchyCondensation.isProbabilityMeasure_walkLaw
+            CriticalCauchyCondensation.isProbabilityMeasure_treeLaw
+            CriticalCauchyCondensation.isProbabilityMeasure_νn"
+          public="CriticalCauchyCondensation.Public.theorem1_max_degree
+            CriticalCauchyCondensation.Public.theorem1_looptree
+            CriticalCauchyCondensation.Public.theorem2_height
+            CriticalCauchyCondensation.Public.theorem3_degrees
+            CriticalCauchyCondensation.Public.theorem4_looptree
+            CriticalCauchyCondensation.Public.theorem5_height
+            CriticalCauchyCondensation.Public.theorem5_height_with_local_scale
+            CriticalCauchyCondensation.Public.theorem6_degrees
+            CriticalCauchyCondensation.Public.corollary34_boundary"
+          { echo 'import CriticalCauchyCondensation'; for n in $internal; do echo "#print axioms $n"; done; } > "$RUNNER_TEMP/AxiomsInternal.lean"
+          { echo 'import Solution'; for n in $public; do echo "#print axioms $n"; done; } > "$RUNNER_TEMP/AxiomsPublic.lean"
+          { lake env lean "$RUNNER_TEMP/AxiomsInternal.lean"; lake env lean "$RUNNER_TEMP/AxiomsPublic.lean"; } 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 -I - "$RUNNER_TEMP/axioms.log" 65 <<'EOF'
+          import re
+          import sys
+
+          text = open(sys.argv[1], encoding="utf-8").read()
+          expected = int(sys.argv[2])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = [n for n, axs in found if not {a.strip() for a in axs.split(",") if a.strip()} <= allowed]
+          if bad or len(found) != expected:
+              sys.exit(f"axiom check failed: {len(found)} of {expected} declarations reported; outside {sorted(allowed)}: {bad}")
+          print(f"{expected} declarations use only {sorted(allowed)}")
+          EOF
+
+# This workflow builds and checks axioms; it is not a Comparator run or a Palomar preflight.

@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Condensation in critical Cauchy Bienaymé-Galton-Watson trees: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/critical-cauchy-condensation
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Bienaymé-Galton-Watson trees
+  - condensation
+  - Cauchy random walks
+  - looptrees
+  - Gromov–Hausdorff convergence
+abstract: >-
+  Lean 4 formalization of "Condensation in critical Cauchy Bienaymé-Galton-Watson
+  trees" by Igor Kortchemski and Loïc Richier (arXiv:1804.10183v3). All 26 numbered
+  theorems, propositions, lemmas and corollaries are proved, with the cited inputs
+  from Berger, Richier and Darling; Theorem 1, Corollary 22(ii), Theorem 30,
+  Proposition 31 and Corollary 34 are proved in corrected form. The proofs use
+  only the axioms propext, Classical.choice and Quot.sound. Produced with AI
+  assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: Condensation in critical Cauchy Bienaymé-Galton-Watson trees
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+      - family-names: Richier
+        given-names: Loïc
+    journal: Annals of Applied Probability
+    volume: 29
+    issue: "3"
+    year: 2019
+    start: 1837
+    end: 1877
+    doi: 10.1214/18-AAP1447
+    url: https://doi.org/10.1214/18-AAP1447
+    notes: arXiv:1804.10183v3

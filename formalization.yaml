@@ -1,0 +1,327 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: Condensation in critical Cauchy Bienaymé-Galton-Watson trees
+  description: >-
+    Lean 4 formalization of every numbered theorem, proposition, lemma and corollary of
+    "Condensation in critical Cauchy Bienaymé-Galton-Watson trees" by Igor Kortchemski and
+    Loïc Richier (26 results of arXiv v3), with the cited inputs the proofs need. Throughout,
+    μ is an offspring law on the non-negative integers with mean one and a Cauchy-type tail:
+    μ[n,∞) ~ L(n)/n (hypothesis Hμ), or the local version μ(n) ~ L(n)/n² (hypothesis HμLoc),
+    where L is a measurable, positive, slowly varying function. The walk with step law ν, the
+    law of k−1 for k ~ μ, has a norming sequence a_n, any sequence with n·ν[a_n,∞) → 1, and
+    truncated centering b_n = n·E[X·1{|X| ≤ a_n}], used through |b_n| (which is o(n)). The
+    trees are Bienaymé-Galton-Watson trees conditioned to have exactly n vertices, or at least n
+    vertices; Δ is the maximal out-degree, and Δ₂, Δ₃, … are the next ranked out-degrees, counted
+    with multiplicity. Looptrees are the graphs in which each vertex forms a cycle with its
+    children, with the graph distance; convergence of random spaces is weak convergence for the
+    Gromov–Hausdorff topology. C₁ is the spectrally positive Cauchy variable with E[e^{−sC₁}] =
+    e^{s ln s}, γ_E is Euler's constant, Γ_i = e₁+…+e_i are the arrival times of a unit Poisson
+    process, and J is a Pareto variable with P(J ≥ x) = 1/x for x ≥ 1, independent of (Γ_i).
+    Nine statements (Theorems 1 to 6 and Corollary 34, with Theorems 1 and 5 split in two) are
+    compared with a Mathlib-only statement file. Theorem 1 (hypotheses HμLoc and
+    norming a_n, exactly n vertices): there is a law ρ of C₁ such that (Δ − |b_n|)/a_n converges
+    weakly to the law of −C₁ − (1 − γ_E) (the paper prints C₁; this is a correction); and the
+    looptree with distances multiplied by 1/|b_n| converges to the circle of circumference 1.
+    Theorem 2 (HμLoc, exactly n vertices): there is a slowly varying Λ tending to infinity such
+    that the depth of the first vertex of maximal degree, in depth-first order, divided by Λ(n)
+    converges weakly to the exponential law of rate 1. Theorem 3 (HμLoc, norming a_n, exactly n
+    vertices, k ≥ 0): (Δ/|b_n|, Δ₂/a_n, …, Δ_{k+1}/a_n) converges weakly to (1, 1/Γ₁, …, 1/Γ_k).
+    Theorem 4 (Hμ, norming a_n, at least n vertices): the looptree with distances multiplied by
+    1/|b_n| converges to the circle of circumference J. Theorem 5, first form (Hμ, at least n
+    vertices, Λ slowly varying with P(S₁<0,…,S_n<0) ~ 1/Λ(n) for the walk S with step law ν):
+    the depth of the first vertex of maximal degree divided by Λ(n) converges to the exponential
+    law of rate 1. Theorem 5, second form (Hμ only, Λ slowly varying such that the exact-size
+    statement of Theorem 2 holds for Λ): the same conclusion for at least n vertices; the
+    hypothesis is false, and the statement vacuous, if the exact-size conditioning is null for
+    infinitely many n, as for arithmetic support. Theorem 6 (Hμ, norming a_n, at least n
+    vertices, k ≥ 0): (Δ/|b_n|, Δ₂/a_n, …, Δ_{k+1}/a_n) converges weakly to (J, J/Γ₁, …, J/Γ_k).
+    Corollary 34 (no free parameter): for the Boltzmann measure on rooted planar maps with weight
+    q*_k = 6^{1−k}/((2k−3)(2k−1)) for k ≥ 2 on each internal face of degree 2k (other degrees
+    weight zero), weight (1/6) per half-perimeter on the external face, conditioned on perimeter
+    at least 2k, there is a slowly varying L* tending to infinity such that the boundary of the
+    map (its exterior vertices with the graph distance of the external-face edges, pinch points
+    identified) with distances multiplied by L*(k)/k converges to the circle of circumference J.
+    The repository also proves the other 19 numbered results (among them the ladder-epoch
+    asymptotics, the total-variation couplings of bridges, excursions and meanders with the free
+    walk, and the convergence of tree paths to a jump followed by a linear descent) and the cited
+    inputs: Lemma 4.3, Theorem 2.4(i), Lemma 7.3 and equation (7.23) of Q. Berger
+    (arXiv:1706.07924); Proposition 6.2, the partition function and the boundary identification
+    of L. Richier (arXiv:1704.01950); Theorem 4.1 of D. A. Darling (1952); a functional limit
+    theorem for Cauchy random walks and the Poisson limit of their large jumps.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J80, 60F17, 60G50, 05C05, 05C10]
+sources:
+  - title: Condensation in critical Cauchy Bienaymé-Galton-Watson trees
+    authors: [Igor Kortchemski, Loïc Richier]
+    id: arXiv:1804.10183v3
+    type: paper
+    location: https://arxiv.org/abs/1804.10183v3
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published as Ann. Appl. Probab. 29 (2019), no. 3, 1837–1877, doi:10.1214/18-AAP1447.
+      Results are numbered as in arXiv v3 (1–36). The paper is not redistributed in this
+      repository and is not covered by the code license. Corrections to the paper are listed
+      in FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git dependency pinned
+      at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f. It supplies walks and ladder
+      epochs, Skorokhod spaces, Bienaymé-Galton-Watson trees, looptrees and random maps;
+      several proofs import its modules with import all to reach private helpers, which are
+      candidates to export in a future library release. The Challenge restates the definitions
+      it needs with Mathlib imports only.
+status:
+  scope: >-
+    The compared targets, listed in comparator.json and restated in Challenge.lean, are
+    Theorems 1 to 6 and Corollary 34 of arXiv v3, as nine declarations in the namespace
+    CriticalCauchyCondensation.Public (Theorems 1 and 5 are each split in two). The Challenge
+    imports only Mathlib and restates every definition these statements reach; its deliberate
+    holes are the nine statements only. The repository proves all 26 numbered theorems,
+    propositions, lemmas and corollaries of arXiv v3, through 56 internal statements (35 for
+    the numbered results, 13 for the cited inputs, 8 measurability and probability facts), and
+    the nine public statements are derived from the internal ones through the transport
+    theorems of Public/Bridge.lean. The numbered remarks (7, 10, 13, 18, 26, 33, 35, 36) and
+    Examples 19 and 28 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: CriticalCauchyCondensation.Public.theorem1_max_degree
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+    - declaration: CriticalCauchyCondensation.Public.theorem1_looptree
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+    - declaration: CriticalCauchyCondensation.Public.theorem2_height
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+    - declaration: CriticalCauchyCondensation.Public.theorem3_degrees
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+    - declaration: CriticalCauchyCondensation.Public.theorem4_looptree
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+    - declaration: CriticalCauchyCondensation.Public.theorem5_height
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+    - declaration: CriticalCauchyCondensation.Public.theorem5_height_with_local_scale
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+    - declaration: CriticalCauchyCondensation.Public.theorem6_degrees
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+    - declaration: CriticalCauchyCondensation.Public.corollary34_boundary
+      file: CriticalCauchyCondensation/Public/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-sol, gpt-6.3-astra, gemini-4-carbon-high, claude-sonnet-5-5]
+      framework: Coordination by Claude Opus 5.5 (Claude Code); proofs written by Kimi K3.1 Pro (through Open Math OS) and GPT-6.2 Sol (Codex)
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements were reviewed
+        blind by GPT-6.3 Astra and Gemini 4 Carbon High and frozen (SHA-256 records) before
+        proof work. Proofs were written by Kimi K3.1 Pro and GPT-6.2 Sol; every main proof was
+        re-audited by a model of another family than its writer (GPT-6.3 Astra and Gemini 4
+        Carbon High). Documentation was reviewed by Claude Sonnet 5.5.
+      prompting_notes: >-
+        Formalize every numbered theorem, proposition, lemma and corollary, preserving
+        hypotheses, quantifiers and boundary cases; when a printed statement is wrong, state and
+        prove the corrected statement and record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the direction of Igor
+    Kortchemski, an author of the paper. Agent audits are not human peer review, and no human
+    line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    Theorem 1: the limit of (Δ − |b_n|)/a_n is −C₁ − (1 − γ_E), where the paper prints C₁.
+    Corollary 22(ii): the reading order of the prefix is fixed (the excursion prefix and the
+    reversed walk are read in opposite orders in the print). Theorem 30 and Proposition 31:
+    the lifetime is divided by n, not by |b_n|. Corollary 34: the face weights use Γ(k+1/2),
+    not the printed Γ(k+5/2); the Boltzmann law is the free-perimeter law with external-face
+    fugacity 1/6 per half-perimeter, since unit weight on the external face is not
+    normalizable; and the boundary carries the intrinsic metric of the graph of external-face
+    edges. Theorem 5 is stated in two forms (a normalization of Λ by the ladder tail, and the
+    literal reading with a local scale). The paper's non-degeneracy assumptions μ(0) > 0 and
+    μ(0)+μ(1) < 1 are not assumed, since they follow from mean one and L > 0. Some proof-level
+    slips (Lemma 9, Proposition 12, equation (cvhat), proofs of Theorems 1 and 6) are recorded
+    without effect on a statement. FORMALIZATION_REPORT.md records every difference and the
+    proof routes that differ from the paper's.
+review:
+  status: agent-audited; statements reviewed blind by two models and provisionally approved, ratification by the maintainer pending; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - GPT-6.3 Astra statement review and proof re-audit agents
+    - Gemini 4 Carbon High statement review and proof re-audit agents
+    - Claude Sonnet 5.5 documentation review agents
+  notes: >-
+    The 56 internal statements, including the corrected ones, were reviewed blind by GPT-6.3
+    Astra and Gemini 4 Carbon High (all approved) and provisionally approved on 20 December
+    2026, before proof work; the nine public statements likewise. Ratified by the maintainer
+    on <DATE>. Every main proof was re-audited by a model of another family than its writer.
+    A local run of the Comparator tools on the candidate's sources (statement comparison, axiom
+    check, leanchecker and NanoDa replay) passed in December 2026; the axioms of the 65 stated
+    declarations (56 internal, 9 public) are propext, Classical.choice and Quot.sound; the
+    local build of CriticalCauchyCondensation and Solution has no warnings. The CI workflow
+    exists (build, Challenge elaboration, axiom check) and its status is shown by the README
+    badge. The official Palomar full preflight has not been run yet; this entry will be
+    updated when it is. There is no Palomar registration.
+alignment:
+  namespace: CriticalCauchyCondensation
+  statements:
+    - source: Theorem 1 (maximal degree)
+      lean: CriticalCauchyCondensation.Public.theorem1_max_degree
+      module: CriticalCauchyCondensation.Public.Statements
+      status: proved in corrected form
+      note: >-
+        Under HμLoc and a norming sequence, exactly n vertices: for the law ρ of C₁,
+        (Δ − |b_n|)/a_n converges weakly to the law of −C₁ − (1 − γ_E). Internal counterpart
+        CriticalCauchyCondensation.theorem1_max_degree.
+    - source: Theorem 1 (looptree)
+      lean: CriticalCauchyCondensation.Public.theorem1_looptree
+      module: CriticalCauchyCondensation.Public.Statements
+      status: proved
+      note: Under HμLoc and a norming sequence, exactly n vertices, the rescaled looptree converges to the circle of circumference 1.
+    - source: Theorem 2
+      lean: CriticalCauchyCondensation.Public.theorem2_height
+      module: CriticalCauchyCondensation.Public.Statements
+      status: proved
+      note: Under HμLoc, exactly n vertices, depth of the first maximal-degree vertex over a slowly varying Λ(n) converges to Exp(1).
+    - source: Theorem 3
+      lean: CriticalCauchyCondensation.Public.theorem3_degrees
+      module: CriticalCauchyCondensation.Public.Statements
+      status: proved
+      note: Under HμLoc and a norming sequence, exactly n vertices, the ranked degrees converge to (1, 1/Γ₁, …, 1/Γ_k).
+    - source: Theorem 4
+      lean: CriticalCauchyCondensation.Public.theorem4_looptree
+      module: CriticalCauchyCondensation.Public.Statements
+      status: proved
+      note: Under Hμ and a norming sequence, at least n vertices, the rescaled looptree converges to the circle of circumference J.
+    - source: Theorem 5
+      lean: CriticalCauchyCondensation.Public.theorem5_height, CriticalCauchyCondensation.Public.theorem5_height_with_local_scale
+      module: CriticalCauchyCondensation.Public.Statements
+      status: proved in two forms
+      note: Under Hμ, at least n vertices; Λ normalized by the weak ladder tail, or Λ any slowly varying scale for which the exact-size statement holds.
+    - source: Theorem 6
+      lean: CriticalCauchyCondensation.Public.theorem6_degrees
+      module: CriticalCauchyCondensation.Public.Statements
+      status: proved
+      note: Under Hμ and a norming sequence, at least n vertices, the ranked degrees converge to (J, J/Γ₁, …, J/Γ_k).
+    - source: Proposition 8
+      lean: CriticalCauchyCondensation.proposition8_stopped_walk
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Lemma 9
+      lean: CriticalCauchyCondensation.lemma9_height_tail
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Lemma 11
+      lean: CriticalCauchyCondensation.lemma11_last_ladder
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Proposition 12
+      lean: CriticalCauchyCondensation.proposition12_ladder_asymptotics
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Corollary 14
+      lean: CriticalCauchyCondensation.corollary14_ladder_uniform, CriticalCauchyCondensation.corollary14_entrance_ratio, CriticalCauchyCondensation.corollary14_big_jump_factor
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Proposition 15
+      lean: CriticalCauchyCondensation.proposition15_ladder_cdf, CriticalCauchyCondensation.proposition15_ladder_sublinear
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Proposition 16
+      lean: CriticalCauchyCondensation.proposition16_ladder_count
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Lemma 17
+      lean: CriticalCauchyCondensation.lemma17_entrance_asymptotics, CriticalCauchyCondensation.lemma17_ladder_asymptotics
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Proposition 20
+      lean: CriticalCauchyCondensation.proposition20_deleted_bridge
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Theorem 21
+      lean: CriticalCauchyCondensation.theorem21_excursion_tv
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Corollary 22
+      lean: CriticalCauchyCondensation.corollary22_forced_jump, CriticalCauchyCondensation.corollary22_reversed_prefix
+      module: CriticalCauchyCondensation.Statements
+      status: proved in corrected form
+      note: Part (ii) with the reading order of the prefix fixed.
+    - source: Theorem 23
+      lean: CriticalCauchyCondensation.theorem23_excursion_path
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Proposition 24
+      lean: CriticalCauchyCondensation.proposition24_tree_path
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Corollary 25
+      lean: CriticalCauchyCondensation.corollary25_index_cdf, CriticalCauchyCondensation.corollary25_index_sublinear
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Theorem 27
+      lean: CriticalCauchyCondensation.theorem27_meander_tv
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Lemma 29
+      lean: CriticalCauchyCondensation.lemma29_good_event
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Theorem 30
+      lean: CriticalCauchyCondensation.theorem30_meander_path_lifetime
+      module: CriticalCauchyCondensation.Statements
+      status: proved in corrected form
+      note: The lifetime is divided by n.
+    - source: Proposition 31
+      lean: CriticalCauchyCondensation.proposition31_tree_path_lifetime
+      module: CriticalCauchyCondensation.Statements
+      status: proved in corrected form
+      note: The lifetime is divided by n.
+    - source: Corollary 32
+      lean: CriticalCauchyCondensation.corollary32_index_cdf, CriticalCauchyCondensation.corollary32_index_sublinear
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+    - source: Corollary 34
+      lean: CriticalCauchyCondensation.Public.corollary34_boundary
+      module: CriticalCauchyCondensation.Public.Statements
+      status: proved in corrected form
+      note: >-
+        Face weights with Γ(k+1/2), free-perimeter law with external-face fugacity 1/6,
+        intrinsic boundary metric. Internal counterpart
+        CriticalCauchyCondensation.corollary34_boundary.
+    - source: Berger (arXiv:1706.07924), Lemma 4.3, Theorem 2.4(i), Lemma 7.3, equation (7.23)
+      lean: CriticalCauchyCondensation.berger_lemma43_integrated_tail, CriticalCauchyCondensation.berger_theorem24_upper, CriticalCauchyCondensation.berger_theorem24_local, CriticalCauchyCondensation.berger_lemma73_center, CriticalCauchyCondensation.berger_lemma73_positive, CriticalCauchyCondensation.berger_eq723_power_series
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+      note: Cited inputs proved in the repository.
+    - source: Darling (1952), Theorem 4.1
+      lean: CriticalCauchyCondensation.darling_theorem41_cauchy_ladder
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+      note: Cited input proved in the repository.
+    - source: Functional limit for Cauchy random walks and Poisson limit of large jumps
+      lean: CriticalCauchyCondensation.cauchy_functional_limit, CriticalCauchyCondensation.cauchy_jumps_poisson, CriticalCauchyCondensation.ranked_atoms_poisson
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+      note: Cited inputs proved in the repository.
+    - source: Richier (arXiv:1704.01950), Proposition 6.2, partition function and boundary identification
+      lean: CriticalCauchyCondensation.richier_qStar_disk_partition, CriticalCauchyCondensation.richier_proposition62_qStar, CriticalCauchyCondensation.richier_qStar_boundary_law
+      module: CriticalCauchyCondensation.Statements
+      status: proved
+      note: Cited inputs proved in the repository, for the corrected face weights.
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.
